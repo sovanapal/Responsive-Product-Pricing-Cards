@@ -1,0 +1,397 @@
+
+/* ------------------------------
+   1. Global styles
+------------------------------ */
+
+:root {
+    --primary: #635bdb;
+    --primary-dark: #5148c8;
+    --heading: #20243a;
+    --text: #62677a;
+    --background: #f6f7fc;
+    --surface: #ffffff;
+    --border: #e7e8f0;
+    --success: #16845b;
+
+    --shadow: 0 10px 30px rgba(32, 36, 58, 0.06);
+    --card-radius: 18px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+
+/* ------------------------------
+   2. Main layout
+------------------------------ */
+
+.pricing-page {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+    padding: 80px 0 35px;
+}
+
+
+/* ------------------------------
+   3. Page heading
+------------------------------ */
+
+.pricing-header {
+    max-width: 650px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.pricing-header h1 {
+    margin-bottom: 16px;
+    color: var(--heading);
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.intro-text {
+    max-width: 540px;
+    margin: 0 auto;
+    font-size: 1rem;
+}
+
+
+/* ------------------------------
+   4. Billing selector
+------------------------------ */
+
+.billing-selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 30px;
+    padding: 6px;
+    background: #e9eaf3;
+    border-radius: 50px;
+}
+
+.billing-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.billing-button.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.discount-label {
+    padding: 6px 10px;
+    color: var(--success);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+
+/* ------------------------------
+   5. Pricing card grid
+------------------------------ */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+}
+
+.pricing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 34px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* Card hover effect */
+
+.pricing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(32, 36, 58, 0.12);
+}
+
+
+/* Highlighted Popular plan */
+
+.popular-card {
+    border: 2px solid var(--primary);
+    box-shadow: 0 14px 35px rgba(99, 91, 219, 0.12);
+}
+
+
+/* ------------------------------
+   6. Plan badges
+------------------------------ */
+
+.plan-badge {
+    position: absolute;
+    top: -13px;
+    right: 22px;
+    padding: 5px 12px;
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+.value-badge {
+    background: #16845b;
+}
+
+
+/* ------------------------------
+   7. Plan information
+------------------------------ */
+
+.plan-heading h2 {
+    margin-bottom: 7px;
+    color: var(--heading);
+    font-size: 1.4rem;
+}
+
+.plan-heading p {
+    min-height: 48px;
+    font-size: 0.9rem;
+}
+
+
+/* ------------------------------
+   8. Pricing information
+------------------------------ */
+
+.price-container {
+    margin: 28px 0;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.price {
+    color: var(--heading);
+    font-size: 2.7rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.billing-unit {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.85rem;
+}
+
+
+/* ------------------------------
+   9. Plan features
+------------------------------ */
+
+.feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 30px;
+    list-style: none;
+}
+
+.feature-list li {
+    position: relative;
+    padding-left: 25px;
+    font-size: 0.9rem;
+}
+
+.feature-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--success);
+    font-weight: 700;
+}
+
+
+/* ------------------------------
+   10. Plan buttons
+------------------------------ */
+
+.plan-button {
+    width: 100%;
+    margin-top: auto;
+    padding: 13px 16px;
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--primary);
+    font-weight: 700;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.plan-button:hover {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.popular-card .plan-button {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.popular-card .plan-button:hover {
+    background: var(--primary-dark);
+}
+
+
+/* ------------------------------
+   11. Keyboard accessibility
+------------------------------ */
+
+button:focus-visible {
+    outline: 3px solid #f0a43c;
+    outline-offset: 4px;
+}
+
+
+/* ------------------------------
+   12. Footer
+------------------------------ */
+
+.pricing-footer {
+    margin-top: 45px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+
+/* ------------------------------
+   13. Responsive layout
+------------------------------ */
+
+@media (max-width: 800px) {
+
+    .pricing-page {
+        padding-top: 55px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+        gap: 28px;
+    }
+
+    /* Show the Popular plan first on mobile */
+
+    .popular-card {
+        order: -1;
+    }
+
+    .pricing-header {
+        margin-bottom: 40px;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    .pricing-page {
+        width: 90%;
+        padding-top: 40px;
+    }
+
+    .pricing-header h1 {
+        font-size: 2rem;
+    }
+
+    .billing-selector {
+        gap: 2px;
+    }
+
+    .billing-button {
+        padding: 9px 13px;
+        font-size: 0.82rem;
+    }
+
+    .discount-label {
+        padding: 5px;
+        font-size: 0.68rem;
+    }
+
+    .pricing-card {
+        padding: 30px 22px;
+    }
+
+    .price {
+        font-size: 2.35rem;
+    }
+}
+
+
+/* ------------------------------
+   14. Reduced motion preference
+------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    .pricing-card:hover {
+        transform: none;
+    }
+}
